@@ -79,8 +79,8 @@ window.renderFluoroCaseStudy = function renderFluoroCaseStudy(){
           <p>We began by comparing each moving frame with a reference background. That highlights motion, but a stationary instrument section can disappear while anatomical edges create false detections. We therefore needed more than a threshold: the predicted pixels had to form a continuous trace that followed the real instrument.</p>
           <p><a class="fl-figure-ref" href="#fl-r-fig1">Figure 1</a> shows a sample image before and after enhancement.</p>
           <figure class="fl-report-figure" id="fl-r-fig1">
-            <a href="${raw}assets/grayscale-comparison.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" decoding="async" src="${raw}assets/grayscale-comparison.png" alt="Original and enhanced fluoroscopy frame 291"></a>
-            <figcaption><strong>Figure 1.</strong> Original and contrast-enhanced X-ray image, frame 291.</figcaption>
+            <a href="${raw}assets/grayscale-comparison.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" decoding="async" src="${raw}assets/grayscale-comparison.png" alt="Input and enhanced fluoroscopy frame 291"></a>
+            <figcaption><strong>Figure 1.</strong> Input and contrast-enhanced X-ray image, frame 291.</figcaption>
           </figure>
         </section>
 
@@ -154,8 +154,8 @@ window.renderFluoroCaseStudy = function renderFluoroCaseStudy(){
       <div class="fl-paper-panel" id="fl-panel-figures" data-fl-panel="figures" role="tabpanel" aria-labelledby="fl-tab-figures" tabindex="0" hidden>
         <div class="fl-panel-intro"><h2>Figures</h2><p>All figures from the report, indexed for quick comparison. Use <strong>View in report</strong> to return to the corresponding explanation.</p></div>
         <section class="fl-figure-section fl-index-figure" id="fl-f-input">
-          <a class="fl-index-thumb" href="${raw}assets/grayscale-comparison.png" target="_blank" rel="noopener noreferrer" aria-label="Open Figure 1 full size"><img src="${raw}assets/grayscale-comparison.png" loading="lazy" decoding="async" alt="Original and enhanced image, frame 291"></a>
-          <div class="fl-index-description"><h3>Figure 1. Original and enhanced images</h3><p>Fluoroscopy frame 291 before and after contrast enhancement. Illustrates the low-contrast input used in the segmentation study.</p>
+          <a class="fl-index-thumb" href="${raw}assets/grayscale-comparison.png" target="_blank" rel="noopener noreferrer" aria-label="Open Figure 1 full size"><img src="${raw}assets/grayscale-comparison.png" loading="lazy" decoding="async" alt="Input and enhanced image, frame 291"></a>
+          <div class="fl-index-description"><h3>Figure 1. Input and enhanced images</h3><p>Fluoroscopy frame 291 before and after contrast enhancement. Illustrates the low-contrast input used in the segmentation study.</p>
             <button type="button" class="fl-view-content" data-fl-open-panel="report" data-fl-jump="fl-r-fig1">View in report</button></div>
         </section>
         <section class="fl-figure-section fl-index-figure" id="fl-f-method">
@@ -254,7 +254,7 @@ window.renderFluoroCaseStudy = function renderFluoroCaseStudy(){
 
   <dialog class="fl-modal" id="fl-rights-dialog" aria-labelledby="fl-rights-title">
     <div class="fl-modal-head"><h2 id="fl-rights-title">License &amp; rights</h2><button type="button" class="fl-modal-close" data-fl-close aria-label="Close permissions dialog">×</button></div>
-    <p><strong>Portfolio website code — MIT License.</strong> The original frontend code of this standalone website is available under MIT. <a href="https://github.com/denoskume/portfolio/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Read the MIT License</a> and <a href="https://github.com/denoskume/portfolio/blob/main/LICENSING.md" target="_blank" rel="noopener noreferrer">see the scope</a>.</p>
+    <p><strong>Portfolio website code — MIT License.</strong> The frontend code of this website is available under MIT. <a href="https://github.com/denoskume/portfolio/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Read the MIT License</a> and <a href="https://github.com/denoskume/portfolio/blob/main/LICENSING.md" target="_blank" rel="noopener noreferrer">see the scope</a>.</p>
     <p><strong>Academic project — separate rights.</strong> This Master 1 case study was created by Denos Kume and Oluwole Shokunbi at Centrale Nantes. The website's MIT License does <strong>not</strong> cover the project's jointly authored code, figures, or course-provided fluoroscopy sequence and manual annotations.</p>
     <p>The source project has no published open license; its materials being accessible on GitHub does not automatically permit redistribution. The dataset's reuse rights have not been established. Contact the relevant authors or owners for permission where required.</p>
     <a href="${repo}" target="_blank" rel="noopener noreferrer">View academic source repository</a>

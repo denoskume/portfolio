@@ -2498,7 +2498,7 @@ body:has(#about.active) .main-container {
   #about .edu-exp-entry { padding-bottom: 30px; }
 }
 
-/* About Me · original certificate & recognition gallery, 15 × 15 cm HD cards. */
+/* About Me · certificate & recognition gallery, 15 × 15 cm HD cards. */
 #about .credentials-section {
   margin-top: clamp(42px, 6vw, 76px);
   padding-bottom: clamp(22px, 4vw, 52px);
@@ -2965,7 +2965,7 @@ body:has(#about.active) .main-container {
               <h3>Microcatheter Segmentation</h3><p>Reconstructing a continuous microcatheter trajectory from fragmented predictions.</p>
             </a>
             <a href="#" onclick="openProject(2);return false;" class="cn-news-card">
-              <img src="assets/case-studies/calibration-corners.webp" alt="Detected calibration corners on an original chessboard photograph." loading="lazy" decoding="async">
+              <img src="assets/case-studies/calibration-corners.webp" alt="Detected calibration corners on a chessboard photograph." loading="lazy" decoding="async">
               <h3>Camera Calibration</h3><p>Nine chessboard views yielded a mean reprojection error of 0.434 pixels.</p>
             </a>
             <a href="#" onclick="openProject(3);return false;" class="cn-news-card">
@@ -3076,7 +3076,7 @@ body:has(#about.active) .main-container {
             <div class="org">RWS TrainAI</div>
             <ul class="edu-exp-bullets">
               <li>Assessed AI-generated responses against defined accuracy and relevance criteria.</li>
-              <li>Verified response completeness and compliance with the original user instructions.</li>
+              <li>Verified response completeness and compliance with the user instructions.</li>
               <li>Compared outputs from different AI models to detect errors and inconsistencies.</li>
               <li>Documented evidence-based justifications to support consistent evaluation decisions.</li>
             </ul>
@@ -3152,7 +3152,7 @@ body:has(#about.active) .main-container {
               </div>
             </article>
             <article class="dist-item">
-              <a href="assets/credentials/ISDC.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open ISDC’s original Star of the Month announcement image"><img src="assets/credentials/ISDC.jpg" alt="ISDC Learning’s Star of the Month portrait of Denos Kume" width="400" height="400" loading="lazy"></a>
+              <a href="assets/credentials/ISDC.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open ISDC’s Star of the Month announcement image"><img src="assets/credentials/ISDC.jpg" alt="ISDC Learning’s Star of the Month portrait of Denos Kume" width="400" height="400" loading="lazy"></a>
               <div class="dist-copy"><p class="dist-meta">ISDC Learning · 2024</p>
                 <h4>Star of the Month</h4><p class="dist-subject">Campus Ambassador Programme</p>
                 <p>ISDC Learning recognised my work as a campus ambassador, where I helped organise events and created content for the student community.</p>
@@ -3361,9 +3361,9 @@ body:has(#about.active) .main-container {
 
 <script src="assets/js/content.js?v=20261122-academic-prose"></script>
 <script src="assets/js/components/harvard-cv.js?v=20261122-match-project-format" defer></script>
-<script src="assets/js/case-studies/fluoroscopy-case-study.js?v=20261128-engineering"></script>
-<script src="assets/js/case-studies/scientific-case-studies.js?v=20261128-engineering"></script>
-<script src="assets/js/case-studies/software-case-studies.js?v=20261128-robot-dossier-fr"></script>
+<script src="assets/js/case-studies/fluoroscopy-case-study.js?v=20261129-project-labels"></script>
+<script src="assets/js/case-studies/scientific-case-studies.js?v=20261129-project-labels"></script>
+<script src="assets/js/case-studies/software-case-studies.js?v=20261129-project-labels"></script>
 <script>
 
 /* ============================================================
@@ -3500,7 +3500,7 @@ const projects = [
 
 /* ============================================================
    CARROUSEL PAR PROJET — 2 images pertinentes / 5 secondes
-   Les trois galeries reprennent des figures originales des dépôts.
+   Les trois galeries reprennent des figures des dépôts.
    ============================================================ */
 const carouselGroups = [
   {
@@ -3624,7 +3624,7 @@ function buildCarousel() {
     }
 
     if (index === carouselGroups.length) {
-      // La copie de la première diapositive est identique à l'originale.
+      // La copie de la première diapositive est identique à la première.
       // Le repositionnement est donc invisible.
       index = 0;
       track.style.transform = 'translate3d(0, 0, 0)';
@@ -3700,7 +3700,7 @@ const projectCardPreviews = {
     type: "Case Study",
     description: "Nine chessboard views yielded a mean reprojection error of 0.434 pixels.",
     image: "assets/case-studies/calibration-corners.webp",
-    alt: "Detected calibration corners on an original chessboard photograph."
+    alt: "Detected calibration corners on a chessboard photograph."
   },
   3: {
     title: "CLAP: Zero-Shot Audio Classification",
@@ -3818,7 +3818,7 @@ function openProject(id) {
   }
 
   // Camera calibration and CLAP now use the same journal-style three-tab
-  // article template as the fluoroscopy case study, with authentic figures.
+  // article template as the fluoroscopy case study, with project figures.
   if ([2, 3, 4, 5, 6, 7, 8].includes(p.id)) {
     const content = document.getElementById('projectDetailContent');
     content.innerHTML = renderScientificCaseStudy(p.id);

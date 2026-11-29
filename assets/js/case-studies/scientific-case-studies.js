@@ -173,17 +173,17 @@
         {key:'overview',title:'Core calibration results',body:
           '<p>Reprojection error is the distance, in pixels, from a measured corner to the location predicted by a camera model. <strong>Lower is better.</strong> The first two values refer to fitting on all nine images, while the third comes from a separate held-out comparison.</p>'+
           scores([['Mean error','0.434 px'],['Overall RMS','0.534 px'],['Refined held-out RMS','0.352 px']])+
-          figure(rawCamera+'outputs/figures/reprojection_error_distribution.png','<strong>Residual distribution.</strong> Measured calibration residuals from the original notebook.','Reprojection error residual histogram.','sc-cam-m-dist')},
+          figure(rawCamera+'outputs/figures/reprojection_error_distribution.png','<strong>Residual distribution.</strong> Measured calibration residuals from the notebook.','Reprojection error residual histogram.','sc-cam-m-dist')},
         {key:'perview',title:'View-by-view reprojection error',body:
           '<p>All 48 checkerboard corners were retained in each image. Select a row to inspect its source photograph; the table contains measured error statistics from the exported CSV.</p>'+
           table(['View','Corners','Mean error','RMS error'],calibrationErrors.map(row=>[
             row[0],'48',row[1]+' px',row[2]+' px'
-          ]),'<strong>Table 3.</strong> Original per-view calibration scores.')+
-          '<div class="sc-viewer"><div class="fl-frame-selector sc-view-selector" role="group" aria-label="Inspect original calibration views">'+
+          ]),'<strong>Table 3.</strong> Per-view calibration scores.')+
+          '<div class="sc-viewer"><div class="fl-frame-selector sc-view-selector" role="group" aria-label="Inspect calibration views">'+
           calibrationErrors.map((row,i)=>'<button type="button" data-sc-view="'+i+'" aria-pressed="'+(i===7)+'" class="'+(i===7?'selected':'')+'">'+row[0].replace('.jpg','')+'</button>').join('')+
-          '</div><figure class="fl-frame-figure"><a id="sc-view-link" href="'+rawCamera+'data/calibration_images/img7.jpg" target="_blank" rel="noopener noreferrer"><img id="sc-view-image" src="'+rawCamera+'data/calibration_images/img7.jpg" alt="Original calibration image 7" loading="lazy"></a>'+
+          '</div><figure class="fl-frame-figure"><a id="sc-view-link" href="'+rawCamera+'data/calibration_images/img7.jpg" target="_blank" rel="noopener noreferrer"><img id="sc-view-image" src="'+rawCamera+'data/calibration_images/img7.jpg" alt="Calibration image 7" loading="lazy"></a>'+
           '<figcaption><strong id="sc-view-caption">img7.jpg</strong><span id="sc-view-metrics" aria-live="polite">48 corners · mean error: 0.786 px · RMS: 0.859 px</span></figcaption></figure></div>'+
-          '<p><strong>Note:</strong> the interactive viewer shows the original source photos; the detected-corner overlay is provided separately in Figures.</p>'},
+          '<p><strong>Note:</strong> the interactive viewer shows the source photos; the detected-corner overlay is provided separately in Figures.</p>'},
         {key:'holdout',title:'Held-out model comparison',body:
           '<p>A model was fitted on eight views, while 24 corners from the remaining view were reserved for prediction. Each method was evaluated on 216 corner predictions over nine folds.</p>'+
           table(['View','Linear Zhang RMS','Refined OpenCV RMS'],holdout.map(row=>[row[0],row[1]+' px',row[2]+' px']),
@@ -305,7 +305,7 @@
         {key:'overview',title:'Key accuracy results',body:
           '<p>Accuracy is the fraction of ESC-50 clips classified correctly. <strong>Higher is better.</strong> These are measured values for a pretrained LAION-CLAP model in the specified zero-shot experiment.</p>'+
           scores([['Class-name baseline','83.05%'],['Best Top-1','91.15%'],['Improvement','+8.10 pp']])+
-          figure(rawClap+'outputs/figures/prompt_strategy_comparison_table.png','<strong>Prompt comparison.</strong> Ten tested strategies, ranked by measured Top-1 accuracy.','Original CLAP prompt-accuracy comparison table.','sc-clap-m-overview')},
+          figure(rawClap+'outputs/figures/prompt_strategy_comparison_table.png','<strong>Prompt comparison.</strong> Ten tested strategies, ranked by measured Top-1 accuracy.','CLAP prompt-accuracy comparison table.','sc-clap-m-overview')},
         {key:'prompts',title:'Accuracy by prompt strategy',body:
           '<p>The prompt formulation changes while the pretrained model, dataset and candidate classes remain fixed. The best strategy achieves <strong>91.15% Top-1</strong> accuracy.</p>'+
           figure(rawClap+'outputs/figures/prompt_strategy_comparison_table.png','<strong>Prompt comparison.</strong> Top-1 accuracy by prompt strategy.','CLAP prompt-strategy accuracy table.','sc-clap-m-prompts')+
@@ -313,7 +313,7 @@
         {key:'topk',title:'Top-k classification accuracy',body:
           '<p>Top-k is the proportion of clips whose true class is among the first k predicted categories. This value increases with k and should be reported with the chosen evaluation protocol.</p>'+
           figure(rawClap+'outputs/figures/topk_accuracy_table.png','<strong>Top-k accuracy.</strong> Classification accuracy for k = 1 through 10.','Top-k accuracy table.','sc-clap-m-topk-table')+
-          figure(rawClap+'outputs/figures/topk_accuracy_line.png','<strong>Top-k accuracy.</strong> The correct class is in the top five for 99.00% of ESC-50 clips.','Original CLAP Top-k accuracy line chart.','sc-clap-m-topk')},
+          figure(rawClap+'outputs/figures/topk_accuracy_line.png','<strong>Top-k accuracy.</strong> The correct class is in the top five for 99.00% of ESC-50 clips.','CLAP Top-k accuracy line chart.','sc-clap-m-topk')},
         {key:'audioset',title:'AudioSet metadata correlations',body:
           '<p>Class-level accuracy was compared with AudioSet quality and video-count metadata. Both correlations were weak.</p>'+
           table(['Comparison','Pearson r','Spearman ρ'],[
@@ -363,7 +363,7 @@
           '<figure class="fl-scientific-video sc-animated-demo">'+
           '<a href="'+safe(f.url)+'" target="_blank" rel="noopener noreferrer" aria-label="Open the CardGame V1 demo separately">'+
           '<img src="'+safe(f.url)+'" loading="lazy" decoding="async" alt="Animated CardGame V1 gameplay demonstration"></a>'+
-          '<figcaption>Original CardGame V1 animated recording · '+link(f.url,'Open demo separately')+'</figcaption>'+
+          '<figcaption>CardGame V1 animated recording · '+link(f.url,'Open demo separately')+'</figcaption>'+
           '</figure></section>';
       }
       const kind = f.kind === 'table' ? 'Table' : 'Figure';
@@ -399,7 +399,7 @@
     const rights = modal('rights','License & rights',
       '<p><strong>Academic source project.</strong> The repository does not publish an explicit open license. Publicly available source code and figures are not automatically licensed for redistribution.</p>'+
       '<p>Third-party model, dataset and image materials may have their own conditions. Contact the relevant rights holders for uses not otherwise permitted.</p>'+
-      '<p>The portfolio website has a separate license covering its original frontend code, not the underlying project materials.</p>'+
+      '<p>The portfolio website has a separate license covering its portfolio frontend code, not the underlying project materials.</p>'+
       '<p>'+link(d.repository,'View source repository')+'</p>');
     return '<article class="fluoro-study scientific-study" data-sc-study="'+project+'" aria-labelledby="'+p+'-title">'+
       '<div class="fl-backbar"><button type="button" onclick="showSection(\'projects\')">Back to projects</button></div>'+
@@ -419,7 +419,7 @@
       '<div class="fl-panel-intro"><h2>Figures</h2><p>All project figures and tables, with links to the corresponding report sections.</p></div>'+
       indexedFigures+'</div>'+
       '<div class="fl-paper-panel" id="'+p+'-panel-metrics" data-sc-panel="metrics" role="tabpanel" aria-labelledby="'+p+'-tab-metrics" tabindex="0" hidden>'+
-      '<div class="fl-panel-intro"><h2>Metrics</h2><p>'+safe(d.metricsIntro||'Recorded quantitative evaluation, linked to the original tables and plots.')+'</p></div>'+
+      '<div class="fl-panel-intro"><h2>Metrics</h2><p>'+safe(d.metricsIntro||'Recorded quantitative evaluation, linked to the tables and plots.')+'</p></div>'+
       metrics+'</div></div>'+
       '<aside class="fl-paper-sidebar" aria-label="Contents"><div class="fl-sidebar-sticky"><div class="fl-sidebar-heading"><h2>Contents</h2>'+
       '<button type="button" class="fl-sidebar-toggle" data-sc-toggle-toc aria-controls="'+p+'-toc" aria-expanded="true" aria-label="Collapse contents" title="Collapse contents">'+
@@ -568,7 +568,7 @@
         const row=calibrationErrors[Number(button.dataset.scView)];
         if(!row)return;
         const url=rawCamera+'data/calibration_images/'+row[0];
-        image.src=url;image.alt='Original calibration '+row[0];
+        image.src=url;image.alt='Calibration '+row[0];
         linkEl.href=url;caption.textContent=row[0];
         details.textContent='48 corners · mean error: '+row[1]+' px · RMS: '+row[2]+' px';
         viewButtons.forEach(b=>{

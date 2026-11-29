@@ -53,7 +53,7 @@
     ],
     summary:[
       'Flag Intelligence is a Streamlit application that recognizes flags from uploads, camera pictures or examples and displays country facts. It combines visual reference matching with a <strong>250-class MobileNetV3-Small</strong> fallback. Similar-looking flags can be confirmed manually.',
-      'The documented human-reviewed real-world challenge for the original classifier yielded <strong>19.61% Top-1</strong> and <strong>27.45% Top-5</strong> accuracy. The later reference-matching route was introduced for clean and recognizable flags; the available evaluation evidence does not include a new independent photo benchmark for the combined pipeline.'
+      'The documented human-reviewed real-world challenge for the baseline classifier yielded <strong>19.61% Top-1</strong> and <strong>27.45% Top-5</strong> accuracy. The later reference-matching route was introduced for clean and recognizable flags; the available evaluation evidence does not include a new independent photo benchmark for the combined pipeline.'
     ],
     references:[
       {label:'PyTorch. MobileNet V3 Small model architecture. Torchvision documentation.',url:'https://docs.pytorch.org/vision/master/models/generated/torchvision.models.mobilenet_v3_small.html',linkLabel:'Model documentation'},
@@ -85,7 +85,7 @@
       {key:'results',title:'4.0 Evaluation and implementation results',body:
         '<h3>Regression test: textured tricolours</h3><p>The <a href="https://github.com/denoskume/Flag-Intelligence/blob/main/tests/test_tricolor.py" target="_blank" rel="noopener noreferrer">tricolour regression suite</a> constructs a three-band image on a padded background, then varies shading and texture. This isolates the detector from country-fact lookup and gives a repeatable input for a dark-blue band that can be missed in a photograph. The test image is synthetic; real-photo performance is reported separately below.</p>'+
         '<h3>4.1 What the real-world benchmark measured</h3>'+
-        '<p>The human-reviewed real-world challenge for the original image classifier reported <strong>19.61% Top-1</strong> and <strong>27.45% Top-5</strong> accuracy. Top-1 counts first-choice correct predictions; Top-5 counts the cases where the correct country appears within the five suggested classes.'+'</p>'+
+        '<p>The human-reviewed real-world challenge for the baseline image classifier reported <strong>19.61% Top-1</strong> and <strong>27.45% Top-5</strong> accuracy. Top-1 counts first-choice correct predictions; Top-5 counts the cases where the correct country appears within the five suggested classes.'+'</p>'+
         '<p>These figures help explain the later design choice: clean reference matching and a manual confirmation step can make the application more usable when the model encounters closely related flag designs. A directly comparable accuracy score for the combined workflow is not established by the available evaluations.</p>'+
         '<h3>4.2 What the implemented product delivers</h3>'+
         '<p>The current recognition-first interface supports image upload, camera input, examples, candidate correction and country information. The JSON export includes provenance fields such as population reference year, source and retrieval timestamp. Tests cover ambiguous tricolours, the country-fact fallback and the main application flow.'+'</p>'},
@@ -101,7 +101,7 @@
     ],
     metrics:[
       {key:'accuracy',title:'Documented classifier benchmark',body:
-        '<p>The human-reviewed real-world challenge was conducted for the original classifier. The accuracy values describe that evaluation and provide a baseline for future combined-pipeline tests.'+'</p>'+
+        '<p>The human-reviewed real-world challenge was conducted for the baseline classifier. The accuracy values describe that evaluation and provide a baseline for future combined-pipeline tests.'+'</p>'+
         score([['Top-1','19.61%'],['Top-5','27.45%'],['Classes','250']])+
         table(['Measure','Recorded value','Interpretation'],[
           ['Top-1 accuracy','19.61%','Correct first-ranked country'],
@@ -138,8 +138,8 @@
       ['Instructor','Mira Rizkallah'],
       ['Submission and presentation','12 December 2025 · collaborative coursework'],
       ['Project objective','Develop and present a working Python game to validate ALPRO'],
-      ['Original code',a(R.card+'/tree/main/versions/v1/code','Explore the five Python modules')],
-      ['Original figures',a(R.card+'/tree/main/versions/v1/docs/figures','Open V1 images and diagrams')]
+      ['Code',a(R.card+'/tree/main/versions/v1/code','Explore the five Python modules')],
+      ['Figures',a(R.card+'/tree/main/versions/v1/docs/figures','Open V1 images and diagrams')]
     ],
     glossary:[
       ['ALPRO','Algorithmics and Programming, the Master 1 course assessed by this project.'],
@@ -172,7 +172,7 @@
           'Document requirements, architecture, test strategy and development stages.',
           'Present the implemented project and explain the technical decisions made.'
         ])+
-        fig(raw+'Python-CardGame/main/versions/v1/docs/figures/alpro-v1-menu.webp','<strong>Figure 1.</strong> The original V1 menu collects a nickname and avatar before the first round.','Original 2025 CardGame player menu','sc-card-r-v1-menu')},
+        fig(raw+'Python-CardGame/main/versions/v1/docs/figures/alpro-v1-menu.webp','<strong>Figure 1.</strong> The V1 menu collects a nickname and avatar before the first round.','2025 CardGame player menu','sc-card-r-v1-menu')},
       {key:'dataset',title:'2.0 Requirements and game rules',body:
         '<h3>2.1 Gameplay: one complete round</h3>'+
         steps(['Create player profile','Configure stake','Observe cards','Track shuffle','Select card','Display result'])+
@@ -180,8 +180,8 @@
         facts([['3','Cards'],['10 s','Each principal phase'],['60 FPS','Design target']])+
         '<h3>2.2 Player setup and observation</h3>'+
         '<p>The bet dashboard displays the available fictitious credit balance, allowed stake and turbo options. The observation screen then reveals which card is red and starts the countdown, giving the player time to memorize its position.</p>'+
-        fig(raw+'Python-CardGame/main/versions/v1/docs/figures/alpro-v1-bet-dashboard.webp','<strong>Figure 2.</strong> The V1 betting dashboard shows balance, stake controls and turbo choice.','Original V1 bet configuration screenshot','sc-card-r-v1-bet-dashboard')+
-        fig(raw+'Python-CardGame/main/versions/v1/docs/figures/alpro-v1-observation.webp','<strong>Figure 3.</strong> Observation phase: the red target card is visible before shuffling.','Original V1 card observation screenshot','sc-card-r-v1-observation')+
+        fig(raw+'Python-CardGame/main/versions/v1/docs/figures/alpro-v1-bet-dashboard.webp','<strong>Figure 2.</strong> The V1 betting dashboard shows balance, stake controls and turbo choice.','V1 bet configuration screenshot','sc-card-r-v1-bet-dashboard')+
+        fig(raw+'Python-CardGame/main/versions/v1/docs/figures/alpro-v1-observation.webp','<strong>Figure 3.</strong> Observation phase: the red target card is visible before shuffling.','V1 card observation screenshot','sc-card-r-v1-observation')+
         '<h3>2.3 Functional requirements</h3>'+
         bullets([
           'Create a player profile using nickname and avatar selection.',
@@ -192,13 +192,13 @@
         ])+
         '<h3>2.4 Shuffle and selection stages</h3>'+
         '<p>During the shuffle, the same card identities move between positions. After the movement ends, the selection stage hides the target and gives the player a limited time to choose one of the three cards.</p>'+
-        fig(raw+'Python-CardGame/main/versions/v1/docs/figures/alpro-v1-shuffle.webp','<strong>Figure 4.</strong> V1 shuffle phase: the player follows card movements within the countdown.','Original V1 shuffle screenshot','sc-card-r-v1-shuffle')+
-        fig(raw+'Python-CardGame/main/versions/v1/docs/figures/alpro-v1-selection.webp','<strong>Figure 5.</strong> V1 selection phase: the player chooses one card before time expires.','Original V1 card selection screenshot','sc-card-r-v1-selection')+
+        fig(raw+'Python-CardGame/main/versions/v1/docs/figures/alpro-v1-shuffle.webp','<strong>Figure 4.</strong> V1 shuffle phase: the player follows card movements within the countdown.','V1 shuffle screenshot','sc-card-r-v1-shuffle')+
+        fig(raw+'Python-CardGame/main/versions/v1/docs/figures/alpro-v1-selection.webp','<strong>Figure 5.</strong> V1 selection phase: the player chooses one card before time expires.','V1 card selection screenshot','sc-card-r-v1-selection')+
         '<h3>2.5 Constraints</h3>'+
         '<p>The submitted implementation targets a <strong>single-player, offline desktop game</strong> built in Python/Pygame. The report specifies a fixed Pygame window and a 60 FPS smoothness objective. This is a design target, not an independently measured frame-rate result.</p>'},
       {key:'method',title:'3.0 Architecture and implementation',body:
         '<h3>3.1 Five Python modules</h3>'+
-        table(['Module','Role in the original game'],[
+        table(['Module','Role in the game'],[
           ['main.py','Initializes Pygame and coordinates the event, update and render loop'],
           ['user.py','Manages the player identity, selected avatar and balance'],
           ['bet.py','Contains stake limits and turbo-related betting logic'],
@@ -206,23 +206,23 @@
           ['dashboard.py','Draws menus, gameplay controls, status and result views']
         ],'<strong>Table 1.</strong> Source structure of the ALPRO project.')+
         '<p>The program separates domain logic from screen rendering. This makes each responsibility easier to understand and gives the project a structure that can be discussed and tested.'+'</p>'+
-        fig(raw+'Python-CardGame/main/versions/v1/docs/figures/alpro-v1-module-overview.webp','<strong>Figure 6.</strong> The five Python modules and their connections in the project architecture.','Original ALPRO module architecture diagram','sc-card-r-v1-module-overview')+
+        fig(raw+'Python-CardGame/main/versions/v1/docs/figures/alpro-v1-module-overview.webp','<strong>Figure 6.</strong> The five Python modules and their connections in the project architecture.','ALPRO module architecture diagram','sc-card-r-v1-module-overview')+
         '<h3>3.2 Object-oriented model</h3>'+
         '<p>The report describes a <strong>User</strong> class for player data, a <strong>Bet</strong> class for stakes, a <strong>Card</strong> class for visual representation and position, and a <strong>CardGame</strong> controller that composes these objects. The UML diagram explains how the classes work together, while the ER diagram documents how player and round records relate.'+'</p>'+
-        fig(raw+'Python-CardGame/main/versions/v1/docs/figures/alpro-v1-uml-classes.webp','<strong>Figure 7.</strong> UML class diagram showing the relationships between the game controller, domain objects and interface.','Original ALPRO UML class architecture','sc-card-r-v1-uml-classes')+
-        fig(raw+'Python-CardGame/main/versions/v1/docs/figures/alpro-v1-er-player-round.webp','<strong>Figure 8.</strong> Entity–relationship diagram describing player data and stored round records.','Original ALPRO player and round ER diagram','sc-card-r-v1-er-player-round')+
+        fig(raw+'Python-CardGame/main/versions/v1/docs/figures/alpro-v1-uml-classes.webp','<strong>Figure 7.</strong> UML class diagram showing the relationships between the game controller, domain objects and interface.','ALPRO UML class architecture','sc-card-r-v1-uml-classes')+
+        fig(raw+'Python-CardGame/main/versions/v1/docs/figures/alpro-v1-er-player-round.webp','<strong>Figure 8.</strong> Entity–relationship diagram describing player data and stored round records.','ALPRO player and round ER diagram','sc-card-r-v1-er-player-round')+
         '<h3>3.3 State-driven event handling</h3>'+
         '<p>The game moves through a series of explicit states for player setup, betting, card display, shuffle, selection and result. The Pygame loop collects events, updates the active state and redraws the screen. This structure is important because a selection should only be accepted in the correct phase and the chosen card must match its position after the shuffle.</p>'+
-        fig(raw+'Python-CardGame/main/versions/v1/docs/figures/alpro-v1-sequence-round.webp','<strong>Figure 9.</strong> The sequence diagram follows the interaction between player, game controller and stored results during a round.','Original V1 game round sequence diagram','sc-card-r-v1-sequence-round')+
+        fig(raw+'Python-CardGame/main/versions/v1/docs/figures/alpro-v1-sequence-round.webp','<strong>Figure 9.</strong> The sequence diagram follows the interaction between player, game controller and stored results during a round.','V1 game round sequence diagram','sc-card-r-v1-sequence-round')+
         '<h3>3.4 Software development lifecycle</h3>'+
-        '<p>We documented the project in four stages: <strong>design</strong> (requirements and diagrams), <strong>implementation</strong> (modules and visual assets), <strong>testing</strong> (functional and non-functional checks) and <strong>documentation</strong> (report and presentation). The original planning diagram is reproduced below.'+'</p>'+
-        fig(raw+'Python-CardGame/main/versions/v1/docs/figures/sdlc-gantt.webp','<strong>Figure 10.</strong> Original ALPRO Gantt chart showing the project planning, implementation, testing and documentation schedule.','Original development timeline from the December 2025 academic report.','sc-card-r-v1-gantt')+
-        '<p>'+a(R.card+'/tree/main/versions/v1/code','Read the original Python implementation')+'</p>'},
+        '<p>We documented the project in four stages: <strong>design</strong> (requirements and diagrams), <strong>implementation</strong> (modules and visual assets), <strong>testing</strong> (functional and non-functional checks) and <strong>documentation</strong> (report and presentation). The planning diagram is reproduced below.'+'</p>'+
+        fig(raw+'Python-CardGame/main/versions/v1/docs/figures/sdlc-gantt.webp','<strong>Figure 10.</strong> ALPRO Gantt chart showing the project planning, implementation, testing and documentation schedule.','Development timeline from the December 2025 academic report.','sc-card-r-v1-gantt')+
+        '<p>'+a(R.card+'/tree/main/versions/v1/code','Read the Python implementation')+'</p>'},
       {key:'results',title:'4.0 Demonstration and validation',body:
-        '<h3>Tracing one round through the V1 code</h3><p>In the original <a href="https://github.com/denoskume/Python-CardGame/blob/main/versions/v1/code/game.py" target="_blank" rel="noopener noreferrer">game controller</a>, start_round sets up a round, update_shuffle moves the cards, and handle_choose_event forwards the chosen position to resolve_round. To inspect the result, follow one selection from the input event to the resolved index and the history written by _save_history. The original functional test matrix below documents the academic submission.</p>'+
+        '<h3>Tracing one round through the V1 code</h3><p>In the <a href="https://github.com/denoskume/Python-CardGame/blob/main/versions/v1/code/game.py" target="_blank" rel="noopener noreferrer">game controller</a>, start_round sets up a round, update_shuffle moves the cards, and handle_choose_event forwards the chosen position to resolve_round. To inspect the result, follow one selection from the input event to the resolved index and the history written by _save_history. The functional test matrix below documents the academic submission.</p>'+
         '<h3>4.1 Delivered application</h3>'+
-        '<p>The submitted project demonstrates a working desktop Pygame game with player entry, bet configuration, card observation and shuffle, timed selection, result screens and JSON history. The original gameplay demonstration is reserved for the <strong>end of this report</strong>.'+'</p>'+
-        fig(raw+'Python-CardGame/main/versions/v1/docs/figures/alpro-v1-result.webp','<strong>Figure 11.</strong> V1 game-over screen summarizes the completed rounds and fictitious credits.','Original 2025 CardGame result dashboard','sc-card-r-v1-result')+
+        '<p>The submitted project demonstrates a working desktop Pygame game with player entry, bet configuration, card observation and shuffle, timed selection, result screens and JSON history. The gameplay demonstration is reserved for the <strong>end of this report</strong>.'+'</p>'+
+        fig(raw+'Python-CardGame/main/versions/v1/docs/figures/alpro-v1-result.webp','<strong>Figure 11.</strong> V1 game-over screen summarizes the completed rounds and fictitious credits.','2025 CardGame result dashboard','sc-card-r-v1-result')+
         '<h3>4.2 What the report evaluates</h3>'+
         '<p>The report sets out both functional and non-functional validation. It discusses player-input checks, allowed stakes, state transitions, round outcome consistency, JSON persistence and animation smoothness. It also identifies possible risks and mitigation strategies. It does not provide a numerical accuracy benchmark or a measured frame-rate distribution.</p>'+
         table(['Validation area','Expected behaviour'],[
@@ -232,51 +232,51 @@
           ['Outcome and balance','Use a consistent result and fictitious credit update'],
           ['Local history','Preserve round information in JSON and handle file errors'],
           ['Rendering','Maintain a responsive animation and readable interface']
-        ],'<strong>Table 2.</strong> Test areas described in the academic report; not a claim of a quantified automated test suite.')+
-        '<p>The source report also includes a functional test matrix and a non-functional test table. These show what was verified or expected, without converting the course results into invented performance metrics.</p>'+
-        fig(raw+'Python-CardGame/main/versions/v1/docs/figures/alpro-v1-functional-tests.webp','<strong>Figure 12.</strong> Functional test matrix from the original submission, covering gameplay and validation checks.','V1 academic functional tests table','sc-card-r-v1-functional-tests')+
-        fig(raw+'Python-CardGame/main/versions/v1/docs/figures/alpro-v1-nonfunctional-tests.webp','<strong>Figure 13.</strong> Original non-functional testing table: responsiveness, usability, robustness and persistence.','V1 academic nonfunctional tests table','sc-card-r-v1-nonfunctional-tests')+
+        ],'<strong>Table 2.</strong> Test areas covered in the ALPRO report.')+
+        '<p>The source report also includes a functional test matrix and a non-functional test table. They document the checks for gameplay, rendering and persistence.</p>'+
+        fig(raw+'Python-CardGame/main/versions/v1/docs/figures/alpro-v1-functional-tests.webp','<strong>Figure 12.</strong> Functional test matrix from the submission, covering gameplay and validation checks.','V1 academic functional tests table','sc-card-r-v1-functional-tests')+
+        fig(raw+'Python-CardGame/main/versions/v1/docs/figures/alpro-v1-nonfunctional-tests.webp','<strong>Figure 13.</strong> Non-functional testing table: responsiveness, usability, robustness and persistence.','V1 academic nonfunctional tests table','sc-card-r-v1-nonfunctional-tests')+
         '<h3>4.3 Academic presentation</h3>'+
         '<p>We prepared and presented our implementation for the ALPRO assessment on <strong>12 December 2025</strong>. The accompanying report explains requirements, UML, ER and sequence diagrams, the development timeline, design choices, test strategy and future improvements.'+'</p>'},
       {key:'discussion',title:'5.0 Discussion and conclusion',body:
         '<h3>5.1 What the project demonstrates</h3>'+
         '<p>This project shows how fundamental algorithms and programming concepts can be assembled into a small but complete software application. Object-oriented classes organize responsibilities, an explicit state machine manages the round, Pygame supplies event-driven interaction, and JSON records local game data.</p>'+
         '<h3>5.2 Risks and limitations</h3>'+
-        '<p>The original implementation is a local, single-player desktop application. The report highlights possible issues with invalid inputs, low-end hardware, corrupted JSON data and inconsistent shuffle transitions. The proposed safeguards include validation, defensive file handling, controlled animation complexity and clear separation between game states.</p>'+
+        '<p>The implementation is a local, single-player desktop application. The report highlights possible issues with invalid inputs, low-end hardware, corrupted JSON data and inconsistent shuffle transitions. The proposed safeguards include validation, defensive file handling, controlled animation complexity and clear separation between game states.</p>'+
         '<h3>5.3 Conclusion and perspectives</h3>'+
         '<p>Our ALPRO submission met its academic objective of producing and presenting a modular Python game with documented design and testing. The report identifies additional difficulty modes, multiplayer, language localization and mobile support as potential future improvements, not as completed deliverables.</p>'+
-        '<h3>5.4 Original gameplay demonstration</h3>'+
+        '<h3>5.4 Gameplay demonstration</h3>'+
         '<p>This is the recorded demonstration of the ALPRO game we built and presented in 2025. It is placed after the technical explanations, diagrams and test evidence so it can be viewed with the full project context.</p>'+
         '<figure class="fl-scientific-video sc-card-video">'+
-        '<video controls playsinline preload="metadata" poster="'+raw+'Python-CardGame/main/versions/v1/docs/figures/alpro-v1-observation.webp" aria-label="Original CardGame V1 presentation gameplay recording">'+
+        '<video controls playsinline preload="metadata" poster="'+raw+'Python-CardGame/main/versions/v1/docs/figures/alpro-v1-observation.webp" aria-label="CardGame V1 presentation gameplay recording">'+
         '<source src="'+raw+'Python-CardGame/main/versions/v1/assets/v1-presentation-demo.mp4" type="video/mp4">'+
         'Your browser does not support HTML5 video. </video>'+
-        '<figcaption>Original CardGame V1 presentation recording · December 2025</figcaption></figure>'+
-        '<p class="sc-demo-cta">'+a(R.card+'/blob/main/versions/v1/assets/v1-presentation-demo.mp4','Open the original V1 demonstration')+'</p>'}
+        '<figcaption>CardGame V1 presentation recording · December 2025</figcaption></figure>'+
+        '<p class="sc-demo-cta">'+a(R.card+'/blob/main/versions/v1/assets/v1-presentation-demo.mp4','Open the V1 demonstration')+'</p>'}
     ],
     figures:[
-      {title:'Original V1 game menu',description:'Nickname, avatar and initial player setup, from the ALPRO report.',url:raw+'Python-CardGame/main/versions/v1/docs/figures/alpro-v1-menu.webp',kind:'figure',reportId:'sc-card-r-v1-menu'},
+      {title:'V1 game menu',description:'Nickname, avatar and initial player setup, from the ALPRO report.',url:raw+'Python-CardGame/main/versions/v1/docs/figures/alpro-v1-menu.webp',kind:'figure',reportId:'sc-card-r-v1-menu'},
       {title:'V1 bet configuration dashboard',description:'Fictitious stake limits, balance, and turbo controls.',url:raw+'Python-CardGame/main/versions/v1/docs/figures/alpro-v1-bet-dashboard.webp',kind:'figure',reportId:'sc-card-r-v1-bet-dashboard'},
       {title:'V1 observation phase',description:'Red card revealed before animated movement.',url:raw+'Python-CardGame/main/versions/v1/docs/figures/alpro-v1-observation.webp',kind:'figure',reportId:'sc-card-r-v1-observation'},
       {title:'V1 shuffle phase',description:'Cards change positions during the timed round.',url:raw+'Python-CardGame/main/versions/v1/docs/figures/alpro-v1-shuffle.webp',kind:'figure',reportId:'sc-card-r-v1-shuffle'},
       {title:'V1 card selection',description:'The player chooses one position before the timer expires.',url:raw+'Python-CardGame/main/versions/v1/docs/figures/alpro-v1-selection.webp',kind:'figure',reportId:'sc-card-r-v1-selection'},
-      {title:'Five-module architecture',description:'The original code structure and module responsibilities.',url:raw+'Python-CardGame/main/versions/v1/docs/figures/alpro-v1-module-overview.webp',kind:'figure',reportId:'sc-card-r-v1-module-overview'},
+      {title:'Five-module architecture',description:'The code structure and module responsibilities.',url:raw+'Python-CardGame/main/versions/v1/docs/figures/alpro-v1-module-overview.webp',kind:'figure',reportId:'sc-card-r-v1-module-overview'},
       {title:'UML class diagram',description:'Class responsibilities and inheritance/composition relationships.',url:raw+'Python-CardGame/main/versions/v1/docs/figures/alpro-v1-uml-classes.webp',kind:'figure',reportId:'sc-card-r-v1-uml-classes'},
       {title:'ER diagram',description:'Player and round record data relationships.',url:raw+'Python-CardGame/main/versions/v1/docs/figures/alpro-v1-er-player-round.webp',kind:'figure',reportId:'sc-card-r-v1-er-player-round'},
       {title:'Game-round sequence diagram',description:'Interaction ordering and game state transitions.',url:raw+'Python-CardGame/main/versions/v1/docs/figures/alpro-v1-sequence-round.webp',kind:'figure',reportId:'sc-card-r-v1-sequence-round'},
-      {title:'ALPRO SDLC Gantt chart',description:'Original academic planning chart showing design, development, testing and report preparation.',url:raw+'Python-CardGame/main/versions/v1/docs/figures/sdlc-gantt.webp',kind:'figure',reportId:'sc-card-r-v1-gantt'},
-      {title:'V1 results screen',description:'Game-over screen with original summary statistics.',url:raw+'Python-CardGame/main/versions/v1/docs/figures/alpro-v1-result.webp',kind:'figure',reportId:'sc-card-r-v1-result'},
-      {title:'Original functional test matrix',description:'Gameplay, validation and outcome checks from the academic report.',url:raw+'Python-CardGame/main/versions/v1/docs/figures/alpro-v1-functional-tests.webp',kind:'figure',reportId:'sc-card-r-v1-functional-tests'},
-      {title:'Original non-functional test table',description:'Robustness, usability and responsiveness testing goals.',url:raw+'Python-CardGame/main/versions/v1/docs/figures/alpro-v1-nonfunctional-tests.webp',kind:'figure',reportId:'sc-card-r-v1-nonfunctional-tests'}
+      {title:'ALPRO SDLC Gantt chart',description:'Project planning chart showing design, development, testing and report preparation.',url:raw+'Python-CardGame/main/versions/v1/docs/figures/sdlc-gantt.webp',kind:'figure',reportId:'sc-card-r-v1-gantt'},
+      {title:'V1 results screen',description:'Game-over screen with summary statistics.',url:raw+'Python-CardGame/main/versions/v1/docs/figures/alpro-v1-result.webp',kind:'figure',reportId:'sc-card-r-v1-result'},
+      {title:'Functional test matrix',description:'Gameplay, validation and outcome checks from the academic report.',url:raw+'Python-CardGame/main/versions/v1/docs/figures/alpro-v1-functional-tests.webp',kind:'figure',reportId:'sc-card-r-v1-functional-tests'},
+      {title:'Non-functional test table',description:'Robustness, usability and responsiveness testing goals.',url:raw+'Python-CardGame/main/versions/v1/docs/figures/alpro-v1-nonfunctional-tests.webp',kind:'figure',reportId:'sc-card-r-v1-nonfunctional-tests'}
     ],
     metrics:[
       {key:'deliverables',title:'Academic deliverables',body:
         '<p>These are documented deliverables and design parameters, not performance benchmark measurements.'+'</p>'+
-        score([['Python modules','5'],['Original report','22 pages'],['Presentation','20 slides']])+
+        score([['Python modules','5'],['Report','22 pages'],['Presentation','20 slides']])+
         '<p>'+a(R.card+'/tree/main/versions/v1','Inspect the academic submission')+'</p>'},
       {key:'specifications',title:'Game design parameters',body:
-        '<p>The original report specifies the following gameplay structure and implementation constraints:</p>'+
-        table(['Parameter','Original V1 design'],[
+        '<p>The report specifies the following gameplay structure and implementation constraints:</p>'+
+        table(['Parameter','V1 design'],[
           ['Cards per round','3 (one red target, two black alternatives)'],
           ['Main timed phases','Observation, shuffle and selection, 10 seconds each'],
           ['Rendering objective','Smooth gameplay at 60 FPS (design target)'],
@@ -285,8 +285,8 @@
           ['Execution mode','Single player, offline']
         ],'<strong>Table 3.</strong> Parameters and constraints in the submitted ALPRO report.')},
       {key:'validation',title:'Testing scope and evidence',body:
-        '<p>The academic documentation addresses input validation, stake checks, state transitions, result integrity, JSON storage risks and responsive animation. It does not provide a measured FPS time series, unit-test count or accuracy percentage. The evidence is the original report, project demonstration and Python source.'+'</p>'+
-        '<p>'+a(R.card+'/tree/main/versions/v1/code','Inspect the original Python source and implementation')+'</p>'}
+        '<p>The academic documentation addresses input validation, stake checks, state transitions, result integrity, JSON storage risks and responsive animation.'+'</p>'+
+        '<p>'+a(R.card+'/tree/main/versions/v1/code','Inspect the Python source and implementation')+'</p>'}
     ]
   };
 
@@ -401,7 +401,7 @@
     slug:'traffic-light-simulation', prefix:'sc-traffic', title:'Traffic Light Simulation',
     subtitle:'Coordinating vehicle and pedestrian signals with a visible countdown.',
     authors:'Bachelor’s project · Computer Science and Electronics · Kristu Jayanti College',
-    notebook:circuit, sourceLabel:'Original circuit diagram', repository:host+'portfolio/tree/main/assets/portfolio-images',
+    notebook:circuit, sourceLabel:'Circuit diagram', repository:host+'portfolio/tree/main/assets/portfolio-images',
     pdf:'traffic-light-simulation-case-study.pdf', downloadName:'Traffic-Light-Simulation-Report.pdf',
     keywords:['Embedded systems','Microcontroller','Traffic signals','Seven-segment displays'],
     summary:['I simulated a pedestrian crossing with separate red and green signals for vehicles and pedestrians. The microcontroller drives both signal groups and two countdown displays. The diagram captures one phase of the crossing cycle.'],
@@ -413,7 +413,7 @@
       {key:'method',title:'3.0 Circuit design',body:'<p>Follow the connections from the microcontroller on the left to the two pairs of lights on the right. Separate groups of output lines drive the segments of the upper and lower displays.</p>'},
       {
         key:'interfaces',title:'Hardware architecture and pin configuration',body:
-          fig(R.assets+'traffic-port-architecture.svg','<strong>Block diagram.</strong> Each arrow groups connections traced on the original schematic. The table below identifies individual lamp pins.','Controller ports and output groups','sc-traffic-r-ports')+
+          fig(R.assets+'traffic-port-architecture.svg','<strong>Block diagram.</strong> Each arrow groups connections traced on the schematic. The table below identifies individual lamp pins.','Controller ports and output groups','sc-traffic-r-ports')+
           table(['Output','U1 port bits','Package pins in schematic'],[
             ['Upper display, seven segment lines','P1.0–P1.6','1–7'],
             ['Crossing red / green','P2.0 / P2.1','21 / 22'],
@@ -431,12 +431,12 @@
             ['Countdown','Record each digit with its timestamp through rollover. Compare both displays with the active lamps.','Timing trace needed.'],
             ['Reset','Restart the simulator twice and record the initial lamps and digits.','Restart trace needed.']
           ],'<strong>Test record.</strong> Only the first check is evidenced by the supplied frame.')},
-      {key:'deliverables',title:'Simulation deliverables',body:'<p>The original schematic is available at full resolution in Figures. The PDF includes the port diagram, wiring map and test record. A simulator project, firmware and recorded run would allow another reader to reproduce switching and timing.</p>'},
+      {key:'deliverables',title:'Simulation deliverables',body:'<p>The schematic is available at full resolution in Figures. The PDF includes the port diagram, wiring map and test record. A simulator project, firmware and recorded run would allow another reader to reproduce switching and timing.</p>'},
       {key:'results',title:'4.0 Reading the simulation',body:fig(circuit,'<strong>Figure 1.</strong> The vehicle signal is green while the crossing signal is red. The upper display reads 8.','Traffic light simulation schematic','sc-traffic-r-circuit')+
         '<p>The labels “traffic” and “cross” identify the two signal groups. In this frame vehicles can proceed while pedestrians wait.</p>'}
     ],
-    references:[{label:'Original Bachelor’s project circuit diagram.',url:circuit,linkLabel:'Open schematic'},{label:'Atmel. AT89C51 datasheet. DIP pin configuration, Port 3 and timer/counters.',url:atmelDatasheet,linkLabel:'Read datasheet'}],
-    figures:[{title:'Traffic and pedestrian signal circuit',description:'The original simulation frame shows the controller, signal outputs and countdown displays.',url:circuit,kind:'figure',reportId:'sc-traffic-r-circuit'},{title:'Controller port architecture',description:'Four output groups traced from U1.',url:R.assets+'traffic-port-architecture.svg',kind:'figure',reportId:'sc-traffic-r-ports'}],
+    references:[{label:'Traffic light simulation circuit diagram.',url:circuit,linkLabel:'Open schematic'},{label:'Atmel. AT89C51 datasheet. DIP pin configuration, Port 3 and timer/counters.',url:atmelDatasheet,linkLabel:'Read datasheet'}],
+    figures:[{title:'Traffic and pedestrian signal circuit',description:'The simulation frame shows the controller, signal outputs and countdown displays.',url:circuit,kind:'figure',reportId:'sc-traffic-r-circuit'},{title:'Controller port architecture',description:'Four output groups traced from U1.',url:R.assets+'traffic-port-architecture.svg',kind:'figure',reportId:'sc-traffic-r-ports'}],
     metricsIntro:'Component counts read directly from the circuit diagram.',
     metrics:[{key:'components',title:'Circuit components',body:table(['Component','Count'],[['Microcontroller','1'],['Signal LEDs','4'],['Seven-segment displays','2']],'<strong>Table 1.</strong> Components visible in Figure 1.')}]
   };
@@ -451,7 +451,7 @@
     slug:'arduino-fire-fighting-robot', prefix:'sc-robot', title:'Arduino Fire-Fighting Robot',
     subtitle:'A mobile prototype that carries its own water supply.',
     authors:'Bachelor’s project · Computer Science and Electronics · Kristu Jayanti College',
-    repository:host+'portfolio/tree/main/assets/portfolio-images', notebook:robotPhoto, sourceLabel:'Original prototype photo',
+    repository:host+'portfolio/tree/main/assets/portfolio-images', notebook:robotPhoto, sourceLabel:'Prototype photo',
     pdf:'arduino-fire-fighting-robot-case-study.pdf',downloadName:'Arduino-Fire-Fighting-Robot-Report.pdf',
     keywords:['Arduino','Embedded systems','Mobile robotics','Hardware integration'],
     projectInfo:[['French technical report',a('robot-incendie-rapport-technique-fr.pdf','Télécharger le dossier technique illustré (PDF · 7 pages)')],['Context','GALAXIA 2022 science exhibition, Kristu Jayanti College'],['My role','Team lead'],['Team','Three students'],['Duration','One month']],
@@ -480,11 +480,11 @@
       {key:'interfaces',title:'Arduino, software and electrical interfaces',body:
           '<p>The competition certificate identifies Arduino as the control platform. In the photograph, wires overlap and header labels are obscured. A reproducible wiring schedule needs both ends of each connection: Arduino pin, peripheral terminal, supply rail and ground return.</p>'+
           table(['Interface to document','Evidence required','What it establishes'],[
-            ['Locomotion','Board and actuator markings, terminal photos and the original sketch.','Controller outputs, driver inputs, direction commands and pin mapping.'],
+            ['Locomotion','Board and actuator markings, terminal photos and the sketch.','Controller outputs, driver inputs, direction commands and pin mapping.'],
             ['Water delivery','Reservoir outlet and delivery hardware, plus the relevant wiring.','Delivery mechanism and whether the controller switches it.'],
             ['Inputs and control logic','Sketch declarations, setup routine and main loop.','Input devices, active levels, startup state and control decisions.'],
             ['Power distribution','Supply labels and a trace of power and ground terminals.','Voltage domains, shared returns and load power paths.']
-          ],'<strong>Interface record.</strong> Exact terminals and firmware settings await the original build records.')},
+          ],'<strong>Interface record.</strong> Exact terminals and firmware settings await the build records.')},
       {key:'tests',title:'Verification and engineering deliverables',body:
           table(['Item','Verification method','Evidence status'],[
             ['Mechanical assembly','Inspect tank mounting, board placement and hose routing.','Visible in the prototype photograph.'],
@@ -494,9 +494,9 @@
           ],'<strong>Test record.</strong> Exhibition placement and hardware performance are separate observations.')+
           '<p>The deliverables available here are the prototype photograph, its physical block diagram, the exhibition certificate and the downloadable report. A wiring schedule and annotated firmware would complete the electrical and software handover.</p>'},
       {key:'results',title:'4.0 Exhibition result',body:'<p>On 29 September 2022, the Computer Academy and Department of Computer Science awarded the project third place at GALAXIA.</p>'+
-        fig(award,'<strong>Figure 2.</strong> The original certificate records the project title, placement and exhibition date.','GALAXIA award certificate for the Arduino fire-fighting robot','sc-robot-r-award')}
+        fig(award,'<strong>Figure 2.</strong> The certificate records the project title, placement and exhibition date.','GALAXIA award certificate for the Arduino fire-fighting robot','sc-robot-r-award')}
     ],
-    references:[{label:'Original project photograph.',url:robotPhoto,linkLabel:'View prototype'},{label:'Kristu Jayanti College. GALAXIA 2022 certificate of appreciation.',url:award,linkLabel:'View certificate'},{label:'Arduino. UNO R3 hardware documentation.',url:unoDocs,linkLabel:'Board overview'},{label:'Arduino. UNO R3 full pinout, A000066.',url:unoPins,linkLabel:'Pinout PDF'},{label:'Arduino. Motor Shield Rev3, input and output assignments.',url:motorShield,linkLabel:'Driver pin table'},{label:'DFRobot. Pirate 4WD mobile platform assembly guide.',url:chassisGuide,linkLabel:'Chassis assembly'}],
+    references:[{label:'Prototype photograph.',url:robotPhoto,linkLabel:'View prototype'},{label:'Kristu Jayanti College. GALAXIA 2022 certificate of appreciation.',url:award,linkLabel:'View certificate'},{label:'Arduino. UNO R3 hardware documentation.',url:unoDocs,linkLabel:'Board overview'},{label:'Arduino. UNO R3 full pinout, A000066.',url:unoPins,linkLabel:'Pinout PDF'},{label:'Arduino. Motor Shield Rev3, input and output assignments.',url:motorShield,linkLabel:'Driver pin table'},{label:'DFRobot. Pirate 4WD mobile platform assembly guide.',url:chassisGuide,linkLabel:'Chassis assembly'}],
     figures:[{title:'Completed prototype',description:'Water tank, tubing, control electronics and wheeled chassis.',url:robotPhoto,kind:'figure',reportId:'sc-robot-r-photo'},{title:'GALAXIA competition result',description:'Third-place certificate dated 29 September 2022.',url:award,kind:'figure',reportId:'sc-robot-r-award'},{title:'Chassis and fluid path',description:'Mounting relationships and visible water path.',url:R.assets+'robot-physical-architecture.svg',kind:'figure',reportId:'sc-robot-r-blocks'}],
     metricsIntro:'Team size, project duration and exhibition result.',
     metrics:[{key:'outcome',title:'Project at a glance',body:table(['Measure','Value'],[['Team size','3 students'],['Build duration','1 month'],['GALAXIA placement','3rd place']],'<strong>Table 1.</strong> Project and competition figures.')}]

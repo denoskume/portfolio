@@ -3,7 +3,7 @@
 
 The website's case studies are the single source for prose, figures, tables,
 and results. GitHub Actions runs the JS renderer in Node, then produces PDFs
-using ReportLab so Save PDF always downloads a genuine file.
+using ReportLab so Save PDF always downloads a PDF file.
 """
 from __future__ import annotations
 
@@ -143,7 +143,7 @@ def add_figure(fig: Tag, story: list) -> None:
             story.append(image)
         except Exception as exc:
             print(f"Image could not be embedded: {img['src']} ({exc})")
-            story.append(paragraph("Original figure: " + img["src"], "small"))
+            story.append(paragraph("Figure: " + img["src"], "small"))
     if caption:
         story.append(paragraph(text_of(caption), "caption"))
 

@@ -1,6 +1,6 @@
 /* Credentials & Recognition — visible two-card hand-off.
    The current card SLOWLY slides away and the next card SLOWLY enters the centre.
-   Original document images are preserved. No instant reshuffling. */
+   Document images are preserved. No instant reshuffling. */
 (() => {
   'use strict';
   const root = document.getElementById('homeCredentials');

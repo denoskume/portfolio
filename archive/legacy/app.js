@@ -158,7 +158,7 @@ function mountReview(project) {
     const figure = panel.querySelector('figure');
     figure.innerHTML = view.marks
       ? `<svg viewBox="0 0 640 480" role="img" aria-label="Board and corner locations for ${esc(view.label)}"><image width="640" height="480" href="${esc(project.slug === "camera-calibration" ? "https://raw.githubusercontent.com/denoskume/camera-calibration/main/data/calibration_images/" + view.label : view.src)}"/>${overlay.checked ? view.marks : ''}</svg>`
-      : image(view.src, 'Original, enhanced, manual tracing, predicted mask and error overlay for ' + view.label);
+      : image(view.src, 'Input frame, enhanced frame, manual tracing, predicted mask and error overlay for ' + view.label);
     panel.querySelector('output').textContent = view.metrics;
     if (panel.querySelector('[data-rms]')) {
       const [mean, rms] = view.metrics.split(' · ');
@@ -234,7 +234,7 @@ function mountReview(project) {
     return `<section class="detail-hero"><div class="container">${crumbs([{label:'Home',href:'#/'},{label:'Projects',href:'#/projects'},{label:p.title}])}
     <div class="detail-grid"><div>${eyebrow(p.category+' / '+p.year)}<h1>${esc(p.title)}</h1><p class="subtitle">${esc(p.subtitle)}</p><p class="intro">${esc(p.summary)}</p>${tags(p.tags)}
       <div class="detail-actions">${p.views ? btn("#/workspace/"+(p.slug==="camera-calibration"?"calibration":"motion"),"Launch workspace") : ""}${extBtn(p.github,'View source','outline')}${extBtn(p.notebook,'View notebook')}</div><p class="context">${esc(p.context)}</p></div>
-      <div class="detail-hero-media">${image(p.cover,p.subtitle)}<p class="media-caption">Original project output · click the figures below to inspect</p></div></div></div></section>
+      <div class="detail-hero-media">${image(p.cover,p.subtitle)}<p class="media-caption">Project output · click a figure to inspect</p></div></div></div></section>
     <div class="container"><div class="stats-grid">${stats}</div><div class="content-layout"><div class="project-main">
     ${p.views ? `<section class="content-section workbench" id="review"><h2>${p.views[0].marks ? 'Inspect calibration corners' : 'Review instrument traces'}</h2><p>${p.views[0].marks ? 'Cyan circles show measured corners. Orange crosses show projected locations.' : 'Compare the tracing with the prediction. Green marks overlap, orange marks extra detections, and blue marks missed segments.'}</p><div class="view-tools"><button data-prev>Previous</button><label>View <select data-view>${p.views.map((v,i)=>'<option value="'+i+'">'+esc(v.label)+'</option>').join('')}</select></label><button data-next>Next</button>${p.views[0].marks ? '<label><input type="checkbox" checked data-overlay> Show corners</label>' : ''}</div><figure></figure><output aria-live="polite"></output><div class="review-fields"><label>Assessment<select data-status><option>Pending</option><option>Reviewed</option><option>Investigate</option></select></label><label>Observations<textarea rows="2"></textarea></label></div><button data-export>Export worksheet (CSV)</button> <span data-feedback role="status"></span></section>` : ''}
     <section class="content-section" id="challenge"><h2>The challenge</h2><p>${esc(p.challenge)}</p></section>
@@ -245,7 +245,7 @@ function mountReview(project) {
       <div class="code-box"><div class="code-top"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>${esc(p.codeTitle)}</span><button type="button" data-copy-code="${esc(p.slug)}">Copy code</button></div><pre><code class="language-python">${esc(p.code)}</code></pre></div></section>
     <section class="content-section"><h2>Reproduce the work</h2><p>The repository contains the complete workflow, assumptions, implementation and generated figures.</p><div class="detail-actions">${extBtn(p.github,'Project repository','primary')}${extBtn(p.notebook,'Notebook')}</div></section>
     </div><aside class="sidebar" aria-label="Project page links"><div class="side-card"><h3>Contents</h3><nav class="side-nav">${anchors.map(([id,label]) => `<a href="#${esc(id)}" data-anchor="${esc(id)}">${esc(label)}</a>`).join('')}</nav></div>
-      <div class="side-card"><h3>Explore source</h3>${extBtn(p.github,'GitHub repository')}${extBtn(p.notebook,'Executed notebook')}${p.demo ? extBtn(p.demo,'Original reviewer') : ''}</div>
+      <div class="side-card"><h3>Explore source</h3>${extBtn(p.github,'GitHub repository')}${extBtn(p.notebook,'Executed notebook')}${p.demo ? extBtn(p.demo,'Reviewer') : ''}</div>
       <div class="side-card"><h3>Context</h3><p style="font-size:.82rem">${esc(p.context)}</p></div></aside></div></div>
     <section class="related-section"><div class="container">${header('KEEP EXPLORING','Related projects','More experiments in this area.','#/projects','Browse all')}<div class="card-grid">${recommendations.map(projectCard).join('')}</div></div></section>`;
   }

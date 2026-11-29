@@ -1,4 +1,4 @@
-"""Produce the French engineering dossier from the portfolio's original project assets."""
+"""Produce the French engineering dossier from the portfolio's project assets."""
 from pathlib import Path
 
 from reportlab.lib import colors
@@ -104,7 +104,7 @@ y = write(y,"La page 3 repère les éléments sur le montage réel. Les pages 4 
 finish(y)
 
 y = page("Implantation du prototype", 3)
-y = write(y,"Vue de dessus. L’avant du robot se trouve en bas de l’image. Les traits relient les repères aux éléments visibles sur la photographie originale.")
+y = write(y,"Vue de dessus. L’avant du robot se trouve en bas de l’image. Les traits relient les repères aux éléments visibles sur la photographie.")
 ox, h = X, 312
 w = h*480/469; bottom = y-h
 c.drawImage(str(PHOTO),ox,bottom,width=w,height=h)
@@ -197,13 +197,13 @@ c.drawImage(str(AWARD),X,y-111,width=157,height=111,preserveAspectRatio=True)
 p=para("Figure 2. Certificat de la Computer Academy, Department of Computer Science, Kristu Jayanti College. Le titre du projet, le rang et la date y sont inscrits.",9)
 _, ph=p.wrap(WIDTH-178,120);p.drawOn(c,X+178,y-ph-14)
 y-=130
-y=topic(y,"Documentation et pièces originales")
+y=topic(y,"Documentation et pièces du projet")
 for title,url in [
  ("[1] Arduino · UNO R3, architecture de la carte","https://docs.arduino.cc/hardware/uno-rev3/"),
  ("[2] Arduino · Plan complet des broches UNO R3","https://docs.arduino.cc/resources/pinouts/A000066-full-pinout.pdf"),
  ("[3] Arduino · Motor Shield Rev3, correspondance des canaux","https://store.arduino.cc/products/arduino-motor-shield-rev3"),
  ("[4] DFRobot · Guide d’assemblage Pirate 4WD","https://wiki.dfrobot.com/rob0003/docs/21762"),
- ("Photographie originale du prototype","https://denoskume.github.io/portfolio/assets/portfolio-images/fire-fighting-robot.jpg"),
+ ("Photographie du prototype","https://denoskume.github.io/portfolio/assets/portfolio-images/fire-fighting-robot.jpg"),
  ("Certificat GALAXIA en pleine résolution","https://denoskume.github.io/portfolio/assets/credentials/Fire_Fighting_Robot_GALAXIA_3rd_Place_2022.png")]:
     y=write(y,f'<link href="{url}" color="#006F72"><u>{title}</u></link>',size=8.6)
 finish(y)

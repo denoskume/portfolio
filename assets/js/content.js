@@ -29,7 +29,7 @@ window.PORTFOLIO_DATA = {
       "gallery": [
         {
           "src": "https://raw.githubusercontent.com/denoskume/Background-Subtraction-Fluoroscopy/main/assets/grayscale-comparison.png",
-          "caption": "Original vs contrast-enhanced fluoroscopy"
+          "caption": "Input vs contrast-enhanced fluoroscopy"
         },
         {
           "src": "https://raw.githubusercontent.com/denoskume/Background-Subtraction-Fluoroscopy/main/assets/segmentation-comparison.png",

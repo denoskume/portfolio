@@ -1,4 +1,4 @@
-/* Credential media: use original local files when present; never display broken images.
+/* Credential media: use local files when present; never display broken images.
    Deliberately do not synthesize, replace, or misrepresent certificates or awards. */
 (() => {
   'use strict';
@@ -26,7 +26,7 @@
     const title=document.createElement('strong');
     title.textContent=name;
     const status=document.createElement('span');
-    status.textContent='Original document image unavailable. No substitute image has been used.';
+    status.textContent='Document image unavailable.';
     block.append(symbol,title,status);
     img.replaceWith(block);
     parent.classList.add('credential-missing');
@@ -35,7 +35,7 @@
     parent.removeAttribute('rel');
     parent.removeAttribute('tabindex');
     parent.setAttribute('role','group');
-    parent.setAttribute('aria-label', name + ': original document image currently unavailable');
+    parent.setAttribute('aria-label', name + ': document image currently unavailable');
   }
   function init(){
     document.querySelectorAll(selector).forEach(img=>{
@@ -50,7 +50,7 @@
 
 /* PDF.js first-page previews (progressive enhancement).
    The native browser <object> previews remain in place if the CDN or rendering fails.
-   Source PDFs remain original and clickable; no synthetic certificate images. */
+   The links open the certificate PDFs. */
 (() => {
   'use strict';
   const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs';
@@ -94,7 +94,7 @@
       await page.render({canvasContext:context,viewport}).promise;
       if (element.isConnected) element.replaceWith(canvas);
     } catch (error) {
-      // Keep the native PDF object preview. The original PDF link remains usable.
+      // Keep the native PDF object preview. The PDF link remains usable.
       console.warn('Credential PDF preview: native fallback retained',error);
     }
   }
