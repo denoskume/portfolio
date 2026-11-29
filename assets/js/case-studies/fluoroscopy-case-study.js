@@ -28,6 +28,7 @@ window.renderFluoroCaseStudy = function renderFluoroCaseStudy(){
         <button type="button" data-fl-action="share"><span aria-hidden="true">↗</span> Share</button>
         <button type="button" data-fl-action="cite">Project resources</button>
         <button type="button" data-fl-action="rights">License &amp; Rights</button>
+        <a class="sc-source-link" href="${repo}" target="_blank" rel="noopener noreferrer">Source code</a>
         <span id="fl-action-status" class="fl-action-status" role="status" aria-live="polite"></span>
       </div>
 

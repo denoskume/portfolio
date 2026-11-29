@@ -127,7 +127,7 @@
     authors:'Master 1 (S1) project · Centrale Nantes',
     collaborator:'Sena FUKABE',
     collaboratorLinkedIn:'https://www.linkedin.com/in/sena-fukabe-86aa2a309/',
-    repository:R.card+'/tree/main/versions/v1',
+    repository:R.card,
     notebook:R.card+'/blob/main/versions/v1/code/main.py',
     pdf:'python-cardgame-case-study.pdf',downloadName:'CardGame-V1-ALPRO-Report.pdf',
     keywords:['Python','Pygame','Object-Oriented Programming','State Machine','UML','JSON Persistence','Software Design'],
@@ -294,7 +294,7 @@
     slug:'monstage',prefix:'sc-stage',title:'MonStage',
     subtitle:'A private workspace for finding internships, preparing applications and tracking their progress.',
     authors:'Web application · React · TypeScript · Cloudflare Worker',
-    repository:R.stage,notebook:R.stage,
+    repository:R.stage,notebook:R.stage+'/blob/main/apps/web/src/app/routes.tsx',
     pdf:'monstage-case-study.pdf',downloadName:'MonStage-Report.pdf',
     keywords:['React','TypeScript','Vite','Application Tracking','Google Sheets','Cloudflare Workers','Authentication'],
     projectInfo:[

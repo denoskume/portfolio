@@ -60,7 +60,7 @@
 .scientific-study .fl-report-table { margin:22px 0; }
 .scientific-study .fl-score.sc-score { margin:22px 0 27px; }
 .scientific-study .fl-score.sc-score strong { white-space:nowrap; }
-.scientific-study .sc-source-link {
+.fluoro-study .sc-source-link {
   display:inline-flex;
   align-items:center;
   color:#1a587b;
@@ -71,8 +71,8 @@
   text-decoration:none;
   white-space:nowrap;
 }
-.scientific-study .sc-source-link:hover,
-.scientific-study .sc-source-link:focus-visible {
+.fluoro-study .sc-source-link:hover,
+.fluoro-study .sc-source-link:focus-visible {
   background:#ecf4fa;
   color:#123d5f;
 }
@@ -107,7 +107,7 @@
   flex-basis:100%;
 }
 @media(max-width:760px) {
- .scientific-study .sc-source-link { font-size:.78rem;padding:8px 9px; }
+ .fluoro-study .sc-source-link { font-size:.78rem;padding:8px 9px; }
  .scientific-study .sc-list { font-size:.88rem;margin-left:17px; }
  .scientific-study .fl-score.sc-score strong{font-size:clamp(1.35rem,5vw,2rem)}
  .scientific-study .sc-view-selector button { min-width:49px; }
