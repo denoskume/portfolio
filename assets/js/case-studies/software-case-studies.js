@@ -294,7 +294,7 @@
     slug:'monstage',prefix:'sc-stage',title:'MonStage',
     subtitle:'A private workspace for finding internships, preparing applications and tracking their progress.',
     authors:'Web application · React · TypeScript · Cloudflare Worker',
-    repository:R.stage,notebook:R.stage+'/blob/main/src/app/routes.tsx',
+    repository:R.stage,notebook:R.stage,
     pdf:'monstage-case-study.pdf',downloadName:'MonStage-Report.pdf',
     keywords:['React','TypeScript','Vite','Application Tracking','Google Sheets','Cloudflare Workers','Authentication'],
     projectInfo:[
