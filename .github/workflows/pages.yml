@@ -270,7 +270,7 @@ jobs:
           assert 'class="cn-news"' in home, "Recent Work is missing"
           assert 'id="homeCredentials"' in home, "Home certifications section is missing"
           assert home.index('id="homeCredentials"') > home.index('class="cn-news"'), "Certifications section must follow Recent Work"
-          assert home.count('class="cert-item"') == 2
+          assert home.count('class="cert-item"') == 3
           assert 'aria-roledescription="carousel"' not in home[home.index('id="homeCredentials"'):]
           assert 'id="credentials"' in html, "About credentials gallery must be retained"
           for forbidden in ('class="cn-evidence"', 'class="cn-journey"'):
@@ -402,7 +402,7 @@ jobs:
                       and 'class="cn-evidence"' not in html
                       and 'class="cn-journey"' not in html
                       and 'id="credentials"' in html
-                      and html.count('class="cert-item"') == 5
+                      and html.count('class="cert-item"') == 6
                       and 'id="homeCredentials"' in html
                       and 'SQL Certification Course' in html
                       and 'assets/js/case-studies/scientific-case-studies.js?v=' in html

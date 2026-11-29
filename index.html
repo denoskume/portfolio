@@ -2816,6 +2816,11 @@ body:has(#about.active) .main-container {
 .cert-section > :is(h2,h3) { font: 600 1.55rem/1.2 var(--font-body); color: #12344f; margin-bottom: 20px; }
 .cert-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,260px),1fr)); gap: 16px; }
 .cert-item,.award-entry { min-width: 0; padding: 22px; background: white; border: 1px solid #d8e2ea; }
+#homeCredentials .cert-grid { max-width: 1320px; grid-template-columns: repeat(3,minmax(0,1fr)); }
+#homeCredentials .cert-item { display: flex; flex-direction: column; align-items: flex-start; min-height: 190px; padding: clamp(18px,1.65vw,24px); }
+#homeCredentials .cert-links { margin-top: auto; }
+@media (max-width: 860px) { #homeCredentials .cert-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 600px) { #homeCredentials .cert-grid { grid-template-columns: 1fr; } #homeCredentials .cert-item { min-height: 172px; } }
 .cert-logo { display: block; max-width: 105px; height: 27px; width: auto; margin-bottom: 15px; }
 .cert-item p,.award-entry p,.isdc-record p { color: #46586a; line-height: 1.5; }
 .cert-item h3,.cert-item h4,.award-entry h4 { font: 600 1.2rem/1.4 var(--font-body); color: #12344f; margin: 4px 0 12px; }
@@ -2984,6 +2989,11 @@ body:has(#about.active) .main-container {
               <img class="cert-logo" src="assets/credentials/simplilearn-mark.png" alt="" loading="lazy">
               <p>Simplilearn Masters Program · 17 August 2025</p><h3>Data Scientist</h3>
               <div class="cert-links"><a href="https://success.simplilearn.com/0b363659-1995-4fbf-8a95-a4157ef15fe2" target="_blank" rel="noopener noreferrer">Verify credential</a> <a href="assets/credentials/Data_Scientist_Simplilearn_2025.pdf" target="_blank" rel="noopener noreferrer">View certificate (PDF)</a></div>
+            </article>
+<article class="cert-item">
+              <img class="cert-logo" src="assets/credentials/simplilearn-mark.png" alt="" loading="lazy">
+              <p>Simplilearn · 25 July 2024</p><h3>SQL Certification Course</h3>
+              <div class="cert-links"><a href="assets/credentials/SQL%20Certification.pdf" target="_blank" rel="noopener noreferrer">View certificate (PDF)</a></div>
             </article></div>
         </section>
 
