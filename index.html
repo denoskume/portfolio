@@ -2850,6 +2850,15 @@ body:has(#about.active) .main-container {
 @media(max-width:560px) { .dist-item { grid-template-columns:1fr; }
 .dist-item { padding:20px; } .dist-item img { max-width:280px; margin:auto; } }
 </style>
+<style>
+  #projects .project-category { scroll-margin-top: 6rem; }
+  #projects .project-category + .project-category { margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+  #projects .project-category > h3 {
+    margin: 0 0 1rem;
+    font: 400 clamp(1.6rem, 3vw, 2.3rem)/1.15 var(--font-display);
+  }
+  #nav-projects-dropdown { width: min(18rem, 88vw); }
+</style>
 </head>
 
 <body>
@@ -2876,14 +2885,13 @@ body:has(#about.active) .main-container {
       </li>
       <li class="nav-entry">
         <a href="#" data-target="projects">PROJECTS</a>
-        <button class="nav-menu-toggle" type="button" aria-label="Choose a project" aria-haspopup="true" aria-controls="nav-projects-dropdown" aria-expanded="false"></button>
+        <button class="nav-menu-toggle" type="button" aria-label="Choose a project category" aria-haspopup="true" aria-controls="nav-projects-dropdown" aria-expanded="false"></button>
         <div class="nav-dropdown" id="nav-projects-dropdown">
           <a href="#" data-target="projects">All Projects</a>
-          <button type="button" onclick="openProject(7)">Traffic Light Simulation</button>
-          <button type="button" onclick="openProject(8)">Arduino Fire-Fighting Robot</button>
-          <button type="button" onclick="closeNavMenus();openProject(1)">Microcatheter Segmentation</button>
-          <button type="button" onclick="closeNavMenus();openProject(2)">Camera Calibration</button>
-          <button type="button" onclick="closeNavMenus();openProject(3)">Zero-Shot CLAP</button>
+          <a href="#" data-target="projects" data-scroll="projects-vision">Computer Vision &amp; Image Processing</a>
+          <a href="#" data-target="projects" data-scroll="projects-data">Data Science &amp; Analytics</a>
+          <a href="#" data-target="projects" data-scroll="projects-embedded">Embedded Systems &amp; Robotics</a>
+          <a href="#" data-target="projects" data-scroll="projects-software">Software Development</a>
         </div>
       </li>
       <li><a href="#" data-target="blog">BLOG</a></li>
@@ -3186,7 +3194,22 @@ body:has(#about.active) .main-container {
           <h2>Projects</h2>
         </div>
 
-        <div class="projects-grid" id="projectsGrid"></div>
+        <section class="project-category" id="projects-vision" aria-labelledby="heading-vision">
+          <h3 id="heading-vision">Computer Vision &amp; Image Processing</h3>
+          <div class="projects-grid" data-project-ids="1,2,4"></div>
+        </section>
+        <section class="project-category" id="projects-data" aria-labelledby="heading-data">
+          <h3 id="heading-data">Data Science &amp; Analytics</h3>
+          <div class="projects-grid" data-project-ids="3,6"></div>
+        </section>
+        <section class="project-category" id="projects-embedded" aria-labelledby="heading-embedded">
+          <h3 id="heading-embedded">Embedded Systems &amp; Robotics</h3>
+          <div class="projects-grid" data-project-ids="7,8"></div>
+        </section>
+        <section class="project-category" id="projects-software" aria-labelledby="heading-software">
+          <h3 id="heading-software">Software Development</h3>
+          <div class="projects-grid" data-project-ids="5"></div>
+        </section>
 
       </div>
 
@@ -3744,10 +3767,7 @@ const projectCardPreviews = {
   }
 };
 
-function buildProjects() {
-  const grid = document.getElementById('projectsGrid');
-  if (!grid) return;
-  grid.innerHTML = projects.map(p => {
+function renderProjectCard(p) {
     const preview = projectCardPreviews[p.id] || {};
     const title = escapeHtml(preview.title || p.title);
     const description = escapeHtml(preview.description || p.brief);
@@ -3766,7 +3786,14 @@ function buildProjects() {
       '<button class="project-card-explore" type="button" ' +
       'onclick="openProject(' + Number(p.id) + ')" aria-label="Explore project: ' + title + '">' +
       'Explore Project</button></div></article>';
-  }).join('');
+}
+
+function buildProjects() {
+  const byId = new Map(projects.map(project => [project.id, project]));
+  document.querySelectorAll("#projects [data-project-ids]").forEach(grid => {
+    const group = grid.dataset.projectIds.split(",").map(id => byId.get(Number(id)));
+    grid.innerHTML = group.filter(Boolean).map(renderProjectCard).join("");
+  });
 }
 
 
