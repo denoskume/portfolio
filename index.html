@@ -2851,12 +2851,21 @@ body:has(#about.active) .main-container {
 .dist-item { padding:20px; } .dist-item img { max-width:280px; margin:auto; } }
 </style>
 <style>
-  #projects .project-category { scroll-margin-top: 6rem; }
-  #projects .project-category + .project-category { margin-top: clamp(2.5rem, 5vw, 4.5rem); }
-  #projects .project-category > h3 {
-    margin: 0 0 1rem;
-    font: 400 clamp(1.6rem, 3vw, 2.3rem)/1.15 var(--font-display);
+  #projects .project-category { scroll-margin-top: 6rem; border-bottom: 1px solid var(--rule); }
+  #projects .project-category summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    padding: 1.15rem 0.3rem; cursor: pointer; list-style: none;
+    font: 400 clamp(1.5rem, 3vw, 2rem)/1.2 var(--font-display);
   }
+  #projects .project-category summary::-webkit-details-marker { display: none; }
+  #projects .project-category summary::after {
+    content: ''; width: .55rem; height: .55rem; flex: none; margin-right: .4rem;
+    border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg);
+  }
+  #projects .project-category[open] summary::after { transform: rotate(225deg); }
+  #projects .project-category summary:hover { color: var(--tech); }
+  #projects .project-category summary:focus-visible { outline: 2px solid var(--tech); outline-offset: -2px; }
+  #projects .project-category .projects-grid { margin: 0 0 1.5rem; }
   #nav-projects-dropdown { width: min(18rem, 88vw); }
 </style>
 </head>
@@ -3194,22 +3203,22 @@ body:has(#about.active) .main-container {
           <h2>Projects</h2>
         </div>
 
-        <section class="project-category" id="projects-vision" aria-labelledby="heading-vision">
-          <h3 id="heading-vision">Computer Vision &amp; Image Processing</h3>
+        <details class="project-category" id="projects-vision">
+          <summary>Computer Vision &amp; Image Processing</summary>
           <div class="projects-grid" data-project-ids="1,2,4"></div>
-        </section>
-        <section class="project-category" id="projects-data" aria-labelledby="heading-data">
-          <h3 id="heading-data">Data Science &amp; Analytics</h3>
+        </details>
+        <details class="project-category" id="projects-data">
+          <summary>Data Science &amp; Analytics</summary>
           <div class="projects-grid" data-project-ids="3,6"></div>
-        </section>
-        <section class="project-category" id="projects-embedded" aria-labelledby="heading-embedded">
-          <h3 id="heading-embedded">Embedded Systems &amp; Robotics</h3>
+        </details>
+        <details class="project-category" id="projects-embedded">
+          <summary>Embedded Systems &amp; Robotics</summary>
           <div class="projects-grid" data-project-ids="7,8"></div>
-        </section>
-        <section class="project-category" id="projects-software" aria-labelledby="heading-software">
-          <h3 id="heading-software">Software Development</h3>
+        </details>
+        <details class="project-category" id="projects-software">
+          <summary>Software Development</summary>
           <div class="projects-grid" data-project-ids="5"></div>
-        </section>
+        </details>
 
       </div>
 
@@ -4035,6 +4044,7 @@ document.querySelectorAll('[data-target]').forEach(el => {
     const scrollId = el.getAttribute('data-scroll');
     if (scrollId) window.setTimeout(() => {
       const anchor = document.getElementById(scrollId);
+      if (anchor?.matches('details.project-category')) anchor.open = true;
       if (anchor) anchor.scrollIntoView({behavior:'smooth',block:'start'});
     }, 180);
   });
