@@ -245,7 +245,10 @@ jobs:
           about = html[about_start:about_end]
           assert 'id="credentials"' in about and 'SQL Certification Course' in about
           assert about.count('class="cert-item"') == 3
-          assert about.index('id="credentials"') > about.index('education-experience'), "Credentials must follow the education timeline"
+          from bs4 import BeautifulSoup
+          panels = BeautifulSoup(about, "html.parser").select("details[name='portfolio-about-sections']")
+          assert [panel.get("id") for panel in panels] == ["overview", "education", "experience", "credentials", "awards"], "Unexpected About section order"
+          assert all(panel.find("summary", recursive=False) and not panel.has_attr("open") for panel in panels), "About panels must have labels and start closed"
           for image in (
               "Data_Scientist_Simplilearn_2025.pdf",
               "Google_Advanced_Data_Analytics_2024.pdf",
