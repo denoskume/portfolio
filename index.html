@@ -2851,21 +2851,23 @@ body:has(#about.active) .main-container {
 .dist-item { padding:20px; } .dist-item img { max-width:280px; margin:auto; } }
 </style>
 <style>
-  #projects .project-category { scroll-margin-top: 6rem; border-bottom: 1px solid var(--rule); }
-  #projects .project-category summary {
+  :is(#projects .project-category, #about .about-category) { scroll-margin-top: 6rem; border-bottom: 1px solid var(--rule); }
+  :is(#projects .project-category, #about .about-category) summary {
     display: flex; align-items: center; justify-content: space-between; gap: 1rem;
     padding: 1.15rem 0.3rem; cursor: pointer; list-style: none;
     font: 400 clamp(1.5rem, 3vw, 2rem)/1.2 var(--font-display);
   }
-  #projects .project-category summary::-webkit-details-marker { display: none; }
-  #projects .project-category summary::after {
+  :is(#projects .project-category, #about .about-category) summary::-webkit-details-marker { display: none; }
+  :is(#projects .project-category, #about .about-category) summary::after {
     content: ''; width: .55rem; height: .55rem; flex: none; margin-right: .4rem;
     border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg);
   }
-  #projects .project-category[open] summary::after { transform: rotate(225deg); }
-  #projects .project-category summary:hover { color: var(--tech); }
-  #projects .project-category summary:focus-visible { outline: 2px solid var(--tech); outline-offset: -2px; }
-  #projects .project-category .projects-grid { margin: 0 0 1.5rem; }
+  :is(#projects .project-category, #about .about-category)[open] summary::after { transform: rotate(225deg); }
+  :is(#projects .project-category, #about .about-category) summary:hover { color: var(--tech); }
+  :is(#projects .project-category, #about .about-category) summary:focus-visible { outline: 2px solid var(--tech); outline-offset: -2px; }
+  :is(#projects .project-category, #about .about-category) .projects-grid { margin: 0 0 1.5rem; }
+  #about details.about-category { padding: 0; }
+  #about .about-category[open] > :last-child { margin-bottom: 1.5rem; }
   #nav-projects-dropdown { width: min(18rem, 88vw); }
 </style>
 </head>
@@ -2887,8 +2889,10 @@ body:has(#about.active) .main-container {
         <a href="#" data-target="about">ABOUT ME</a>
         <button class="nav-menu-toggle" type="button" aria-label="More About Me options" aria-haspopup="true" aria-controls="nav-about-dropdown" aria-expanded="false"></button>
         <div class="nav-dropdown" id="nav-about-dropdown">
-          <a href="#" data-target="about">Overview</a>
+          <a href="#" data-target="about" data-scroll="overview">Overview</a>
           <a href="#" data-target="about" data-scroll="education">Education</a>
+          <a href="#" data-target="about" data-scroll="experience">Experience</a>
+          <a href="#" data-target="about" data-scroll="credentials">Certifications</a>
           <a href="#" data-target="about" data-scroll="awards">Awards &amp; Recognition</a>
         </div>
       </li>
@@ -3029,7 +3033,9 @@ body:has(#about.active) .main-container {
           <h2>About Me</h2>
         </div>
 
-        <div class="about-flow">
+        <details name="portfolio-about-sections" class="about-category" id="overview">
+          <summary>Overview</summary>
+          <div class="about-flow">
 
           <div class="about-top">
             <div class="about-portrait">
@@ -3058,12 +3064,11 @@ body:has(#about.active) .main-container {
           </div>
 
         </div>
-
-        <div class="edu-block education-experience" id="education" style="margin-bottom:0;">
+        </details>
+        <details name="portfolio-about-sections" class="about-category" id="education">
+          <summary>Education</summary>
           <div class="edu-exp-column education-column">
-          <div class="section-title edu-exp-heading edu-heading">
-            <h3>Education</h3>
-          </div>
+          
           <div class="chrono-item edu-exp-entry education-entry">
             <div class="date">2025 — 2027</div>
             <h4>MSc in Control and Robotics</h4>
@@ -3083,10 +3088,11 @@ body:has(#about.active) .main-container {
 
 
           </div>
+        </details>
+        <details name="portfolio-about-sections" class="about-category" id="experience">
+          <summary>Experience</summary>
           <div class="edu-exp-column experience-column">
-          <div class="section-title edu-exp-heading exp-heading" id="experience">
-            <h3>Experience</h3>
-          </div>
+          
           <div class="chrono-item edu-exp-entry experience-entry">
             <div class="date">August — October 2026</div>
             <h4>AI Response Evaluation — Freelance</h4>
@@ -3136,10 +3142,9 @@ body:has(#about.active) .main-container {
             </ul>
           </div>
           </div>
-        </div>
-
-        <section id="credentials" class="cert-section" aria-labelledby="credentials-title">
-          <h3 id="credentials-title">Certifications</h3>
+        </details>
+        <details name="portfolio-about-sections" class="about-category" id="credentials">
+          <summary>Certifications</summary>
           <div class="cert-grid"><article class="cert-item">
               <img class="cert-logo" src="assets/credentials/google-mark.png" alt="" loading="lazy">
               <p>Google · 12 December 2024</p><h4>Google Advanced Data Analytics</h4>
@@ -3155,9 +3160,9 @@ body:has(#about.active) .main-container {
               <p>Simplilearn · 25 July 2024</p><h4>SQL Certification Course</h4>
               <div class="cert-links"><a href="assets/credentials/SQL%20Certification.pdf" target="_blank" rel="noopener noreferrer">View certificate (PDF)</a></div>
             </article></div>
-        </section>
-        <section id="awards" aria-labelledby="awards-title">
-          <h3 id="awards-title">Awards &amp; Recognition</h3>
+        </details>
+        <details name="portfolio-about-sections" class="about-category" id="awards">
+          <summary>Awards &amp; Recognition</summary>
           <div class="dist-grid">
             <article class="dist-item">
               <img src="assets/portfolio-images/fire-fighting-robot.jpg" alt="Arduino fire-fighting robot built by our three-person team" width="480" height="469" loading="lazy">
@@ -3177,19 +3182,10 @@ body:has(#about.active) .main-container {
               </div>
             </article>
           </div>
-        </section>
-
-        </div>
-
-
-
+        </details>
       </div>
-
     </div>
-
   </section>
-
-
 
   <!-- ============ PROJECTS ============ -->
 
@@ -4044,7 +4040,7 @@ document.querySelectorAll('[data-target]').forEach(el => {
     const scrollId = el.getAttribute('data-scroll');
     if (scrollId) window.setTimeout(() => {
       const anchor = document.getElementById(scrollId);
-      if (anchor?.matches('details.project-category')) anchor.open = true;
+      if (anchor?.matches('details.project-category, details.about-category')) anchor.open = true;
       if (anchor) anchor.scrollIntoView({behavior:'smooth',block:'start'});
     }, 180);
   });
@@ -4204,6 +4200,7 @@ function restorePortfolioRoute(){
   else if(location.hash==='#awards'){
     const anchor=document.getElementById(location.hash.slice(1));
     showSection(anchor.closest('.section').id);
+    anchor.open = true;
     requestAnimationFrame(()=>anchor.scrollIntoView({block:'start'}));
   }
   else if(projectDeepLinks[location.hash])openProject(projectDeepLinks[location.hash]);
